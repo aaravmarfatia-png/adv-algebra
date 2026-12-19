@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Algebra master class</title>
+<meta name="claude:search" content="A master-class study app for an Honors Advanced Algebra course: 17 days of three-hour sessions, then a semester routine and AP Precalculus readiness. Each day shows animated explainer videos, reading and practice links, self-check and honors stretch questions and a mastery gate, with a tick to mark the day done. Units cover speed factoring, statistics, exponentials and logarithms, radicals, polynomials, matrices, trigonometry and rational functions. A course planner or study schedule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a1a2e;--deep:#13132a;--panel:#232342;--line:#34345a;--ink:#eef0f8;--mute:#a9adc6;--blue:#4fc3f7;--pink:#f06292;--green:#81c784}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,Inter,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.5vw,48px)}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:19px;margin-bottom:8px}
+a{color:var(--blue)}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.top{background:var(--deep);border-bottom:1px solid var(--line)}
+.top p{color:var(--mute);margin:8px 0 0;max-width:68ch}
+.meter{display:flex;gap:3px;margin-top:18px;max-width:900px}
+.meter i{flex:1;height:10px;border-radius:3px;background:var(--line)}
+.meter i.done{background:var(--green)}.meter i.now{outline:2px solid var(--pink);outline-offset:1px}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto}
+nav{display:flex;flex-direction:column;gap:4px;position:sticky;top:16px;align-self:start}
+nav button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 12px;border-radius:8px;color:var(--mute)}
+nav button b{font:600 15px Lexend,sans-serif;color:var(--ink);width:3.9em;flex:none;white-space:nowrap}
+nav button span{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav button[aria-current=true]{background:var(--panel);outline:1px solid var(--blue)}
+nav button.done b::after{content:" ✓";color:var(--green)}
+nav button:focus-visible,.tick:focus-within,a:focus-visible{outline:2px solid var(--pink)}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.date{color:var(--pink);font-weight:600;margin-bottom:6px}
+.tick{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--panel);cursor:pointer;font-weight:600}
+.tick input{width:22px;height:22px;accent-color:var(--green)}
+.player{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px;background:var(--deep);border-radius:14px;padding:14px}
+video{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;display:block}
+.list{display:flex;flex-direction:column;gap:6px;max-height:420px;overflow:auto}
+.list button{all:unset;cursor:pointer;padding:10px 12px;border-radius:8px;background:var(--panel);font-size:15px;min-height:24px}
+.list button small{display:block;color:var(--mute);font-size:13px}
+.list button[aria-current=true]{outline:2px solid var(--blue)}
+.novid{padding:28px;color:var(--mute);text-align:center}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:24px}
+.card{background:var(--panel);border-radius:14px;padding:18px 20px}
+.card ul{margin:0;padding-left:20px}.card li{margin:6px 0}
+.q{border-left:3px solid var(--pink);padding:4px 0 4px 14px;margin:10px 0}
+.plan{font-size:17px;margin:0 0 6px}
+.q.str{border-color:var(--blue)}.steps p{margin:0 0 10px}.steps b{display:block;color:var(--pink)}.card p{margin:8px 0}
+.ap{margin:14px 0 0;color:var(--blue);font-size:15px}
+.gate{margin:14px 0 0;padding:10px 12px;border-radius:8px;background:var(--deep);font-size:15px}
+.recap{color:var(--mute);font-size:15px}
+.note{color:var(--mute);font-size:13px;margin-top:10px}
+.list button{position:relative;padding-left:34px;flex:none;line-height:1.35}
+.list button::before{content:"";position:absolute;left:11px;top:13px;width:13px;height:13px;border-radius:50%;border:2px solid var(--line)}
+.list button.w::before{background:var(--green);border-color:var(--green)}
+.list button.miss{opacity:.55}
+.list .n{color:var(--mute);font-size:12px;margin-right:4px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;color:var(--mute);font-size:14px}
+.ctrl button,.btn{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;background:var(--panel);color:var(--ink);font-size:14px;min-height:24px}
+.ctrl button[aria-pressed=true]{outline:2px solid var(--blue)}
+.ctrl button:focus-visible,.btn:focus-visible,.list button:focus-visible{outline:2px solid var(--pink)}
+.vbox{position:relative}
+.wait{position:absolute;inset:0;display:none;place-content:center;text-align:center;padding:20px;background:#000c;border-radius:8px;color:var(--mute)}
+.vbox.missing .wait{display:grid}
+.unit{margin-top:26px}.unit h3{display:flex;justify-content:space-between;gap:12px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.grid a{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border-radius:10px;padding:10px 12px;font-size:14px;border-left:4px solid var(--line)}
+.grid a.w{border-left-color:var(--green)}.grid a.miss{opacity:.5}
+.grid small{display:block;color:var(--mute);font-size:12px}
+textarea{width:100%;min-height:90px;background:var(--deep);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:13px ui-monospace,monospace}
+.warn{background:#4a2a12;color:#ffd7a8;padding:10px 14px;border-radius:8px;margin-bottom:14px;display:none}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}nav button{flex:none}nav button span{display:none}.player{grid-template-columns:minmax(0,1fr)}.list{flex-direction:row;overflow-x:auto}.list button{flex:none;max-width:220px}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <h1>Honors Advanced Algebra master class</h1>
+  <p>Master class. Over break, three hours a day from Dec 18 to Jan 3: learn every unit, then pass its mastery gate. In the spring, the semester system turns that mastery into 100+ grades, and the AP page gets you ready for AP Precalculus.</p>
+  <div class="meter" id="meter" aria-label="Days completed"></div>
+</header>
+<main class="band">
+  <div class="wrap">
+    <nav id="nav" aria-label="Days"></nav>
+    <section id="day" aria-live="polite"></section>
+  </div>
+</main>
+<noscript><p class="band">This study app needs JavaScript turned on.</p></noscript>
+<script src="lessons.js"></script>
+<script>
+{
+const K='https://www.khanacademy.org/math/',OS='https://openstax.org/books/algebra-and-trigonometry-2e/pages/';
+const T={
+u0:{t:'Unit 0: speed factoring',v:[['u0a_factoring_basics','Factoring basics','Area model, the shortcut, roots'],['u0b_sign_trick','The sign trick','Same side or opposite sides'],['u0c_special_patterns','Special patterns','Difference of squares, perfect squares'],['u0d_slide_and_divide','Slide and divide','When a is not 1'],['u0e_gcf_cubes_grouping','GCF, cubes, grouping','The other moves'],['u0f_checklist','The factoring checklist','Which move, in what order']],r:[['Khan: Get ready for Algebra 2','https://en.khanacademy.org/math/get-ready-for-algebra-ii'],['OS A&T 1.5 Factoring polynomials',OS+'1-5-factoring-polynomials'],['OS A&T 1.2 Exponents',OS+'1-2-exponents-and-scientific-notation'],['OS A&T 7.2 Right triangle trig',OS+'7-2-right-triangle-trigonometry']],s:['Factor completely: 2x⁴ − 32.', 'Factor 6x² − 11x − 10 in under 30 seconds.'],q:['Factor 2x² + 7x + 3.','Simplify (x³y⁻²)².','Give the side lengths of a 30-60-90 triangle whose hypotenuse is 1.']},
+'1a':{t:'1a Study design',v:[['u1a_study_design','Designing a study','Sampling, bias, experiments']],r:[['Khan: Study design unit','https://www.khanacademy.org/math/statistics-probability/designing-studies'],['OpenStax Stats 1.2 Sampling','https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling'],['OpenStax Stats 1.4 Experimental design','https://openstax.org/books/introductory-statistics-2e/pages/1-4-experimental-design-and-ethics']],s:['Design an experiment testing whether music while studying changes quiz scores. Name the treatment, the control, how you randomize, one confounder randomizing removes, and one ethics issue.'],ap:'AP Precalc does not test statistics. This unit is for your class grade.',q:['Why can an experiment show cause and effect when an observational study can\'t?','What is the difference between primary and secondary data?']},
+'1b':{t:'1b Normal curve and z-scores',v:[['u1b_normal_curve','The normal curve','68-95-99.7 and z-scores']],r:[['Khan: Modeling data distributions','https://www.khanacademy.org/math/statistics-probability/modeling-distributions-of-data'],['Statology: z-scores on a TI-84','https://www.statology.org/z-score-ti-84-calculator/'],['Statology: normalcdf','https://www.statology.org/normal-probabilities-ti-84-calculator/']],s:['Class A: mean 78, SD 5. Class B: mean 72, SD 10. A score of 85 in which class is more impressive? Prove it with z-scores.', 'What score marks the top 10% of class A? (invNorm)'],q:['Scores are normal with mean 70 and SD 8. What percent scored between 62 and 86?','What is the z-score of a 90, and what does it mean in words?']},
+'1c':{t:'1c Margin of error',v:[['u1c_margin_of_error','Polls and margin of error','Sampling distributions']],r:[['Online Stat Book: sampling simulator','https://www.onlinestatbook.com/stat_sim/sampling_dist/'],['Seeing Theory: frequentist inference','https://seeing-theory.brown.edu/frequentist-inference/index.html']],s:['About how large a sample gives a margin of error near 2%? Explain why quadrupling n only halves the margin.'],q:['A poll says 54% ± 3%. What is the interval, and can you conclude a majority?','What happens to the margin of error if the sample size goes up?']},
+'2a':{t:'2a Inverses and composition',v:[['u2a_inverse_composition','Composition and inverses','Machines, swapping, reflecting']],r:[['Khan: Composing functions',K+'precalculus/x9e81a4f98389efdf:composite/x9e81a4f98389efdf:composing/a/finding-and-evaluating-composite-functions'],['OS A&T 3.7 Inverse functions',OS+'3-7-inverse-functions']],s:['Find the inverse of f(x) = x² + 1 for x ≥ 0, give its domain, and explain why the restriction x ≥ 0 is needed.'],ap:'AP Precalc uses inverses constantly: log is the inverse of exponential, arcsin the inverse of sine.',q:['Find the inverse of f(x) = (2x − 3)/5, then show that f(f⁻¹(x)) = x.','How does a graph show that two functions are inverses?']},
+'2b':{t:'2b Exponential functions',v:[['u2b_exponential','Exponential functions','Growth, decay, interest']],r:[['Khan: Exponential models',K+'algebra2/x2ec2f6f830c9fb89:exp-model'],['OS A&T 6.1 Exponential functions',OS+'6-1-exponential-functions']],s:['A $24,000 car loses 15% of its value each year. In which year does it first drop below $10,000?'],ap:'AP Precalc: spot exponential data by constant ratios in a table, and see geometric sequences as exponential functions.',q:['A $500 deposit earns 4% compounded monthly. Write the model and find the balance after 6 years.','What are the asymptote and the y-intercept of y = 3·(0.5)ˣ + 2?']},
+'2c':{t:'2c Logarithms',v:[['u2c_logarithms','Logarithms','Definition, graph, solving']],r:[['Khan: Logarithms unit',K+'algebra2/x2ec2f6f830c9fb89:logs'],['Paul\'s Notes: Solving log equations','https://tutorial.math.lamar.edu/Classes/Alg/SolveLogEqns.aspx']],s:['Solve 3^(x+1) = 5^(x−2) exactly.', 'Solve log x + log(x − 3) = 1 and reject what fails.'],ap:'AP Precalc: semi-log plots (ln y vs x is a line for exponential data) and choosing log models.',q:['Solve 5·2^(3x) = 80 exactly, then to 3 decimals.','Solve log₂(x) + log₂(x − 2) = 3 and reject any extraneous answer.','Why is log(0) undefined?']},
+'3a':{t:'3a Rational exponents',v:[['u3a_rational_exponents','Rational exponents','Fraction exponents are roots']],r:[['Khan: Rational exponents and radicals',K+'algebra2/x2ec2f6f830c9fb89:exp'],['OS A&T 1.3 Radicals',OS+'1-3-radicals-and-rational-exponents']],s:['Simplify (16x⁸y⁻⁴)^(3/4) with positive exponents only.'],q:['Write ∛(x²) with an exponent.','Evaluate 32^(3/5).','Simplify √72·√2.']},
+'3b':{t:'3b Radical graphs',v:[['u3b_radical_graphs','Graphing radical functions','Start point, domain, range']],r:[['Khan: Transformations of functions',K+'algebra2/x2ec2f6f830c9fb89:transformations'],['OS A&T 5.7 Radical functions',OS+'5-7-inverses-and-radical-functions']],s:['Write the square-root function whose graph starts at (−2, 5) and passes through (2, 1).'],q:['Give the domain, range and starting point of y = −2√(x + 3) + 1, then check it in Desmos.']},
+'3c':{t:'3c Radical equations',v:[['u3c_radical_equations','Radical equations','Square, solve, check']],r:[['Paul\'s Notes: Equations with radicals','https://tutorial.math.lamar.edu/Classes/Alg/SolveRadicalEqns.aspx']],s:['Solve √(2x + 5) − √(x + 2) = 1. You will need to square twice. Check every answer.'],q:['Solve √(x + 7) = x − 5. Which candidate is extraneous, and why does squaring create it?','A pendulum\'s period is T = 2π√(L/9.8). Solve for L.']},
+'4a':{t:'4a Complex numbers',v:[['u4a_complex_numbers','Complex numbers','i, rotation, arithmetic']],r:[['Khan: Complex numbers',K+'algebra2/x2ec2f6f830c9fb89:complex'],['OS A&T 2.4 Complex numbers',OS+'2-4-complex-numbers']],s:['Solve x² + 6x + 13 = 0, then substitute one root back in to verify it.', 'Find (1 + i)⁸ without multiplying it out eight times.'],q:['Simplify (3 − 2i)(4 + i) and i²³.','What is the conjugate of 5 − 3i, and what do you get when you multiply 5 − 3i by it?']},
+'4b':{t:'4b Quadratics in depth',v:[['u4b_quadratics','Quadratics in depth','Discriminant, complex roots, inequalities']],r:[['OS A&T 2.5 Quadratic equations',OS+'2-5-quadratic-equations'],['Paul\'s Notes: Polynomial inequalities','https://tutorial.math.lamar.edu/Classes/Alg/SolvePolyInequalities.aspx'],['Statology: QuadReg on a TI-84','https://www.statology.org/quadratic-regression-ti-84-calculator/']],s:['For which values of k does x² + kx + 9 = 0 have no real solutions?'],ap:'AP Precalc: average rate of change of a quadratic changes at a constant rate. Check it in a table.',q:['Solve x² − 4x + 13 = 0.','Solve x² − x − 6 < 0 and write the answer as an interval.','Where do y = x² − 3 and y = 2x meet?']},
+'4c':{t:'4c Polynomial graphs',v:[['u4c_polynomials','Polynomial graphs','End behavior, multiplicity, FTA']],r:[['Khan: Polynomial graphs',K+'algebra2/x2ec2f6f830c9fb89:poly-graphs'],['OS A&T 5.3 Polynomial graphs',OS+'5-3-graphs-of-polynomial-functions'],['OS A&T 5.5 Zeros of polynomials',OS+'5-5-zeros-of-polynomial-functions']],s:['Find all zeros, real and complex, of x³ − 2x² + 4x − 8.'],ap:'AP Precalc Unit 1: end behavior written as limits, and where a polynomial is increasing or concave up.',q:['How many complex zeros does a degree-5 polynomial have?','Write the lowest-degree polynomial with zeros 2 and −1 (multiplicity 2), leading coefficient 1. What happens at x = −1, and what is the end behavior?']},
+'5a':{t:'5a Matrix operations',v:[['u5a_matrix_operations','Matrix operations','Transformations, row times column']],r:[['OS A&T 11.5 Matrices',OS+'11-5-matrices-and-matrix-operations'],['Desmos matrix calculator','https://www.desmos.com/matrix']],s:['For A = [[0, −1], [1, 0]], compute A² and A⁴. Explain both results as rotations.'],q:['When can you multiply a 2×3 matrix by a 3×4 matrix, and what size is the product?','Is AB always equal to BA?']},
+'5b':{t:'5b Inverses and systems',v:[['u5b_inverse_systems','Inverse matrices and systems','X = A⁻¹B']],r:[['Khan: Intro to matrix inverses',K+'precalculus/x9e81a4f98389efdf:matrices/x9e81a4f98389efdf:intro-to-matrix-inverses/v/inverse-matrix-part-1'],['OS A&T 11.7 Systems with inverses',OS+'11-7-solving-systems-with-inverses']],s:['For which k does [[2, k], [4, 6]] have no inverse? What do the two lines of the matching system look like then?'],q:['Find the inverse of [[4, 7], [2, 6]] by hand.','When does a matrix have no inverse?','Solve a 3-variable system with A⁻¹B on the TI-84.']},
+'5c':{t:'5c Linear programming',v:[['u5c_linear_programming','Linear programming','Feasible region, corners']],r:[['Richard Wright: Linear programming','https://www.andrews.edu/%7Erwright/Precalculus-RLW/Text/08-06.html']],s:['Minimize C = 4x + 5y subject to x + y ≥ 6, x + 2y ≥ 8, x ≥ 0, y ≥ 0. Why is the region unbounded, and why is a minimum still guaranteed here?'],q:['Why does the maximum always occur at a corner of the feasible region?','Set up a problem: a bakery makes cakes ($12 profit) and pies ($8 profit) with limited oven hours and flour.']},
+'6a':{t:'6a Radians',v:[['u6a_radians','Radians','Bending the radius']],r:[['Khan: Degrees to radians',K+'algebra2/x2ec2f6f830c9fb89:trig/x2ec2f6f830c9fb89:radians/v/we-converting-degrees-to-radians'],['OS A&T 7.1 Angles',OS+'7-1-angles']],s:['A wheel of radius 30 cm turns 2.5 times. How far does a point on its rim travel? Give an exact answer.'],q:['Convert 225° to radians and 5π/6 to degrees.','Which quadrant is −7π/4 in?']},
+'6b':{t:'6b The unit circle',v:[['u6b_unit_circle','The unit circle','cos and sin as coordinates']],r:[['Khan: Unit circle',K+'algebra2/x2ec2f6f830c9fb89:trig/x2ec2f6f830c9fb89:unit-circle/v/unit-circle-definition-of-trig-functions-1'],['OS A&T 7.3 Unit circle',OS+'7-3-unit-circle']],s:['Without a calculator: sin(−11π/6), cos(7π/4) and tan(2π/3).'],ap:'AP Precalc Unit 3 builds on this: sine and cosine graphs, inverse trig and polar coordinates.',q:['Give sin(4π/3), cos(4π/3) and tan(4π/3).','Why is cos θ the x-coordinate?','Where is tan θ undefined?']},
+'6c':{t:'6c Trig equations',v:[['u6c_trig_equations','Solving trig equations','Isolate, reference angle, every solution']],r:[['OS A&T 9.5 Trig equations',OS+'9-5-solving-trigonometric-equations']],s:['Solve 2sin²x − sin x − 1 = 0 for 0 ≤ x < 2π.'],ap:'AP Precalc: periodic models, the third free-response type.',q:['Solve 2 cos x + √3 = 0 for 0 ≤ x < 2π. How many solutions are there, and why?']},
+'7a':{t:'7a Rational expressions',v:[['u7a_rational_expressions','Rational expressions','Factor, cancel, common denominators']],r:[['OS A&T 1.6 Rational expressions',OS+'1-6-rational-expressions'],['Paul\'s Notes: Rational expressions','https://tutorial.math.lamar.edu/Classes/Alg/RationalExpressions.aspx']],s:['Simplify the complex fraction (1/x − 1/3) ÷ (x − 3).'],q:['Simplify (x² − 9)/(x² + 5x + 6) and state the excluded values.','Compute 3/(x − 1) − 2/(x + 2).']},
+'7b':{t:'7b Rational graphs',v:[['u7b_rational_graphs','Graphing rational functions','Asymptotes and intercepts']],r:[['OS A&T 5.6 Rational functions',OS+'5-6-rational-functions'],['Paul\'s Notes: Graphing rational functions','https://tutorial.math.lamar.edu/Classes/Alg/GraphRationalFcns.aspx']],s:['Graph f(x) = (x² − 1)/(x − 2). The top has a higher degree: what does the graph do far out instead of leveling off?'],ap:'AP Precalc Unit 1: write every asymptote and hole as a limit, e.g. f(x) → 2 as x → ∞.',q:['For f(x) = (x − 2)/((x − 2)(x + 3)), find the hole, the vertical asymptote and the horizontal asymptote.']},
+'7c':{t:'7c Rational equations',v:[['u7c_rational_equations','Rational equations','Clear fractions, check answers']],r:[['Khan: Rational equations',K+'algebra2/x2ec2f6f830c9fb89:eq/x2ec2f6f830c9fb89:rational-eq']],s:['Pipe A alone fills a tank 3 hours faster than pipe B alone. Together they take 2 hours. How long does each take alone?'],q:['Solve x/(x − 3) = 3/(x − 3) + 2 and check for extraneous solutions.','Pipe A fills a tank in 4 h and pipe B in 6 h. How long do they take together?']}
+};
+const D=[
+['Unit 0 speed factoring, then the diagnostic','Take the Khan Get ready for Algebra 2 diagnostic, then patch weak spots: factoring, exponents, quadratics, right-triangle trig.',['u0'],'—'],
+['Study design','Study design, bias, ethics, critiquing reports.',['1a'],'Day 1 weak spots'],
+['Normal curve','Distributions, z-scores, the Empirical Rule, normalcdf.',['1b'],'1a'],
+['Margin of error, inverses','1c sampling distributions and margin of error (1.5 h), then 2a inverses and composition (1.5 h).',['1c','2a'],'1b, Day 1'],
+['Exponentials','Exponential functions, graphs, growth, decay and interest.',['2b'],'1c, 2a'],
+['Logarithms','Logarithms: properties, solving, regression (2.5 h), then the Khan Logarithms unit test (30 min).',['2c'],'2b, 1a'],
+['Radicals','3a rational exponents (1.5 h), 3b radical graphs (1 h), start 3c (30 min).',['3a','3b','3c'],'2c, 1b'],
+['Radical equations, midterm review','3c radical equations (1.5 h), then midterm review of Units 1–3 (1.5 h): redo every self-check you missed.',['3c'],'3a/3b, 2a'],
+['Practice midterm','90-min timed mixed test on Units 1–3 (ask your tutor for it), then 90 min correcting every miss.',[],'—'],
+['Complex numbers','4a complex numbers (1.5 h), then start 4b, solving quadratics (1.5 h).',['4a','4b'],'Day 9 misses'],
+['Quadratics, polynomials','4b inequalities, systems, QuadReg (1 h), then 4c polynomial graphs, zeros, multiplicity (2 h).',['4b','4c'],'4a, 3c'],
+['Polynomials, matrices','4c factoring higher degree and the FTA (1 h), 5a matrix operations (1 h), start 5b (1 h).',['4c','5a','5b'],'4b, 2c'],
+['Matrices, radians','5b inverses and systems (30 min), 5c linear programming (1 h), 6a angles and radians (1.5 h).',['5b','5c','6a'],'4c, 1b'],
+['Unit circle','6b unit circle values (2 h), 6c simple trig equations (1 h).',['6b','6c'],'5b/5c, 3a'],
+['Rational functions','7a rational expressions (1.5 h), 7b graphing (1 h), start 7c (30 min).',['7a','7b','7c'],'6b (blank unit circle), 4c'],
+['Rational equations, review','7c rational equations (30 min), then review of Units 4–7 (2.5 h).',['7c'],'7a/7b, 1c'],
+['Cumulative practice test','2 h timed test on all 7 units (ask your tutor to build it), then 1 h correcting misses.',[],'—']
+];
+
+const X={
+semester:['Semester system','From January to the final: how mastery turns into 100+ grades.',`
+<div class="cols">
+<div class="card"><h3>Every week</h3><ul>
+<li><b>Before each class:</b> rewatch that topic's video (10 min) and redo its self-check. Class becomes your second pass, not your first.</li>
+<li><b>Homework:</b> every problem, plus the topic's honors stretch.</li>
+<li><b>Error log:</b> for every miss, write what you did, the right step, and the cause: concept, careless or misread.</li>
+<li><b>Sunday, 30 min:</b> a mixed quiz from your tutor on every unit so far. This keeps old units fresh for the cumulative final.</li></ul></div>
+<div class="card"><h3>Before every unit test</h3>
+<div class="steps"><p><b>5 days out</b> Timed practice test from your tutor, under test conditions.</p>
+<p><b>4 to 2 days</b> Correct every miss, redo the error-log problems, then the stretch problems.</p>
+<p><b>1 day</b> Error log only, 45 minutes at most. Then sleep.</p>
+<p><b>In the test</b> First pass on everything, then check each answer by substituting it back or graphing it on the TI-84.</p></div></div>
+<div class="card"><h3>Getting above 100</h3><ul>
+<li>Grades above 100 come only from bonus points. In week 1, ask your teacher how extra credit and bonus questions work, and never skip one.</li>
+<li>Start the capstone project the day it is assigned.</li>
+<li>Ask one "why does this work?" question in class each week. The videos prepare you to.</li></ul></div>
+<div class="card"><h3>The cumulative final</h3>
+<div class="steps"><p><b>3 weeks out</b> Practice final 1 from your tutor, timed.</p>
+<p><b>2 weeks out</b> Rebuild your two weakest units: videos, self-checks, stretch.</p>
+<p><b>1 week out</b> Practice final 2, then the error log from the whole semester.</p></div></div>
+<div class="card"><h3>Careless-error checklist</h3><ul>
+<li>Distributing a negative sign</li><li>Extraneous answers: radicals, logs, rational equations</li><li>Domain restrictions you cancelled away</li><li>Calculator in radian mode or degree mode?</li><li>Copying a number wrong from line to line</li></ul></div>
+</div>`],
+precalc:['AP Precalc readiness','AP Precalculus tests three units: polynomial and rational functions, exponential and logarithmic functions, and trigonometric and polar functions. This course builds the first two and starts the third. What AP adds is the way it asks: tables, rates of change, models you must justify, and answers explained in words.',`
+<div class="cols">
+<div class="card"><h3>The four free-response types</h3><ul>
+<li><b>Function concepts:</b> read a graph or table, find where a function is increasing or concave, and use limit language for end behavior and asymptotes.</li>
+<li><b>Modeling a non-periodic context:</b> pick linear, quadratic, exponential or log, justify the choice, and state a sensible domain.</li>
+<li><b>Modeling a periodic context:</b> build a sinusoid from a story.</li>
+<li><b>Symbolic manipulation:</b> exact solving with exponents, logs and trig identities, no calculator.</li></ul>
+<p>Habit to start now: on every solution, write one sentence saying what the answer means. The AP exam grades the reasoning, not just the number.</p></div>
+<div class="card"><h3>Starter problems, AP style</h3>
+<p class="q str">Table A: x = 0, 1, 2, 3 gives y = 5, 15, 45, 135. Table B: the same x gives y = 2, 5, 10, 17. Which is exponential and which is quadratic? Justify with differences or ratios, then write each function.</p>
+<p class="q str">Find the average rate of change of f(x) = x³ on [1, 3]. Is f concave up there? Explain using rates.</p>
+<p class="q str">For f(x) = 2x/(x + 1), state the limit as x → ∞ and as x → −1 from the right, and explain each in words.</p>
+<p class="q str">A Ferris wheel is 50 m across, its center is 30 m up, and it turns once every 8 minutes. You board at the bottom. Write your height h(t).</p>
+<p class="q str">On a semi-log plot, ln y against x is a line with slope 0.4 and intercept 1.1. Write y as a function of x.</p>
+<p class="q str">Convert the polar point (4, 5π/6) to rectangular coordinates.</p></div>
+<div class="card"><h3>Bridge topics, after the matching unit</h3><ul>
+<li><b>After Unit 2:</b> e and ln x, and arithmetic vs geometric sequences as linear vs exponential.</li>
+<li><b>After Unit 4:</b> polynomial division and the Remainder Theorem: <a href="https://www.khanacademy.org/math/algebra2/x2ec2f6f830c9fb89:poly-div" target="_blank" rel="noopener">Khan: Polynomial division</a>, <a href="https://tutorial.math.lamar.edu/Classes/Alg/DividingPolynomials.aspx" target="_blank" rel="noopener">Paul's Notes</a>.</li>
+<li><b>After Unit 6:</b> graphs of sine and cosine (amplitude, period, midline, phase shift), inverse trig, and polar coordinates.</li>
+<li><b>After Unit 7:</b> asymptotes and holes written as limits.</li></ul></div>
+<div class="card"><h3>Official College Board sources</h3><ul>
+<li><a href="https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf" target="_blank" rel="noopener">AP Precalculus Course and Exam Description</a></li>
+<li><a href="https://apcentral.collegeboard.org/courses/ap-precalculus/exam" target="_blank" rel="noopener">AP Precalculus exam page</a></li>
+<li><a href="https://apcentral.collegeboard.org/media/pdf/ap25-frq-precalculus.pdf" target="_blank" rel="noopener">2025 free-response questions</a></li></ul>
+<p>Try one 2025 free-response question after Day 17, just to see the style.</p></div>
+</div>`]};
+
+/* ---------- storage: localStorage when allowed, memory otherwise ---------- */
+const KEY='aa-progress-v2';
+let mem=null,storeOK=true;
+function load(){try{const old=JSON.parse(localStorage.getItem('aa17-done')||'{}');const p=JSON.parse(localStorage.getItem(KEY)||'null')||{done:old,watched:{},speed:1};p.done=p.done||{};p.watched=p.watched||{};p.speed=p.speed||1;return p}catch(e){storeOK=false;return mem||(mem={done:{},watched:{},speed:1})}}
+let P=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){storeOK=false;mem=P;warn()}}
+function warn(){const w=document.getElementById('warn');if(w&&!storeOK){w.style.display='block';w.textContent='This browser is blocking saved data, so ticks last only until you close the tab. Use Export on the Library page to keep them.'}}
+
+/* ---------- lessons: from lessons.js (generated), else the built-in list ---------- */
+const LS=Array.isArray(window.LESSONS)?window.LESSONS:null;
+const ALL=[];   // every lesson, in course order
+if(LS)LS.forEach(u=>u.lessons.forEach(l=>ALL.push({...l,unit:u.unit,utitle:u.title})));
+else Object.entries(T).forEach(([k,t])=>t.v.forEach(v=>ALL.push({id:v[0],title:v[1],blurb:v[2],topic:k,unit:k==='u0'?0:+k[0],ready:true})));
+const byTopic=k=>ALL.filter(l=>l.topic===k);
+const isReady=l=>l.ready!==false;
+
+const start=new Date(2026,11,18),fmt=new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric'});
+const dateOf=i=>new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const today=new Date(),ti=Math.floor((new Date(today.getFullYear(),today.getMonth(),today.getDate())-start)/864e5);
+const todayIdx=Math.min(16,Math.max(0,ti));
+const nav=document.getElementById('nav'),day=document.getElementById('day'),meter=document.getElementById('meter');
+const EXTRA={library:['Lessons','Library'],...Object.fromEntries(Object.keys(X).map(k=>[k,[k==='semester'?'Spring':'AP',X[k][0]]]))};
+
+function drawNav(cur){
+  nav.innerHTML=D.map((d,i)=>`<button data-i="${i}" aria-current="${i===cur}" class="${P.done[i]?'done':''}"><b>Day ${i+1}</b><span>${esc(d[0])}</span></button>`).join('')
+   +Object.entries(EXTRA).map(([k,v])=>`<button data-x="${k}" aria-current="${cur===k}"><b>${v[0]}</b><span>${esc(v[1])}</span></button>`).join('');
+  meter.innerHTML=D.map((d,i)=>`<i class="${P.done[i]?'done':''} ${i===todayIdx?'now':''}" title="Day ${i+1}${P.done[i]?' (done)':''}"></i>`).join('');
+}
+function setHash(h){if(location.hash!==h)history.replaceState(null,'',h)}
+
+/* ---------- the player: a lesson list, watched ticks, auto-advance ---------- */
+function player(vs,first){
+  if(!vs.length)return `<div class="player"><div class="novid">Test day: no new videos. Rewatch any earlier video for a topic you missed.</div></div>`;
+  const f=Math.max(0,vs.findIndex(v=>v.id===first));
+  const sp=[0.75,1,1.25,1.5,2].map(s=>`<button data-sp="${s}" aria-pressed="${P.speed==s}">${s}×</button>`).join('');
+  return `<div class="player"><div><div class="vbox" id="vbox"><video id="vid" controls preload="metadata" playsinline></video>
+   <div class="wait"><div><b>This video is still being made.</b><br>Come back later, or ask your tutor to explain it now.</div></div></div>
+   <div class="ctrl">Speed ${sp} <span id="upnext"></span></div></div>
+   <div class="list" id="list">${vs.map((v,j)=>`<button data-v="${v.id}" aria-current="${j===f}" class="${P.watched[v.id]?'w':''} ${isReady(v)?'':'miss'}"><span class="n">${v.n?v.unit+'.'+v.n:''}</span>${esc(v.title)}<small>${esc(v.blurb||'')}${isReady(v)?'':' · coming soon'}</small></button>`).join('')}</div></div>`;
+}
+let queue=[];
+function play(id,auto){
+  const v=document.getElementById('vid'),box=document.getElementById('vbox');if(!v)return;
+  box.classList.remove('missing');
+  const l=queue.find(x=>x.id===id);
+  if(l&&!isReady(l)){v.removeAttribute('src');v.load();box.classList.add('missing')}
+  else{v.src='videos/'+id+'.mp4';v.playbackRate=P.speed;if(auto)v.play().catch(()=>{})}
+  v.dataset.id=id;
+  document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===id));
+  const i=queue.findIndex(x=>x.id===id),nx=queue.slice(i+1).find(isReady);
+  document.getElementById('upnext').innerHTML=nx?`· Up next: <button data-next="${nx.id}">${esc(nx.title)}</button>`:'';
+}
+function wire(){
+  const v=document.getElementById('vid');if(!v)return;
+  v.addEventListener('error',()=>{if(v.getAttribute('src'))document.getElementById('vbox').classList.add('missing')});
+  v.addEventListener('loadedmetadata',()=>{v.playbackRate=P.speed});
+  const mark=()=>{const id=v.dataset.id;if(id&&!P.watched[id]){P.watched[id]=Date.now();save();document.querySelectorAll(`#list button[data-v="${id}"]`).forEach(b=>b.classList.add('w'))}};
+  v.addEventListener('timeupdate',()=>{if(v.duration&&v.currentTime/v.duration>0.9)mark()});
+  v.addEventListener('ended',()=>{mark();const i=queue.findIndex(x=>x.id===v.dataset.id),nx=queue.slice(i+1).find(isReady);if(nx)play(nx.id,true)});
+}
+
+/* ---------- views ---------- */
+function show(i,vid){
+  const d=D[i],tops=d[2].map(k=>T[k]);
+  queue=[];d[2].forEach(k=>byTopic(k).forEach(l=>{if(!queue.some(q=>q.id===l.id))queue.push(l)}));
+  const w=queue.filter(l=>P.watched[l.id]).length;
+  day.innerHTML=`<div id="warn" class="warn"></div><div class="head"><div><div class="date">Day ${i+1} · ${fmt.format(dateOf(i))}${i===todayIdx&&ti>=0&&ti<17?' · today':''}${queue.length?` · ${w} of ${queue.length} videos watched`:''}</div><h2>${esc(d[0])}</h2></div>
+  <label class="tick"><input type="checkbox" id="done-${i}" ${P.done[i]?'checked':''}> Day done</label></div>
+  <p class="plan">${esc(d[1])}</p><p class="recap">First 15 min, recap: ${esc(d[3])}</p>
+  ${player(queue,vid)}
+  <div class="cols">${tops.map(t=>`<div class="card"><h3>${esc(t.t)}</h3><ul>${t.r.map(r=>`<li><a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a></li>`).join('')}</ul>
+  <h3 style="margin-top:16px">Self-check, no notes</h3>${t.q.map(q=>`<p class="q">${esc(q)}</p>`).join('')}
+  <h3 style="margin-top:16px">Honors stretch</h3>${(t.s||[]).map(q=>`<p class="q str">${esc(q)}</p>`).join('')}
+  ${t.ap?`<p class="ap">${esc(t.ap)}</p>`:''}
+  <p class="gate">Mastery gate: score 90% or better on a no-notes quiz from your tutor, and explain why the method works. Not there yet? It goes into tomorrow's recap.</p></div>`).join('')}</div>
+  <p class="note">A video counts as watched once you reach 90% of it. Ticks are saved in this browser; use Export on the Library page to back them up. Your tutor tracks what you have actually learned separately.</p>`;
+  drawNav(i);wire();warn();
+  if(queue.length){const f=queue.find(l=>l.id===vid)||queue.find(l=>!P.watched[l.id]&&isReady(l))||queue[0];play(f.id,false)}
+  setHash('#day-'+(i+1));
+}
+const dayOfTopic=k=>{const i=D.findIndex(d=>d[2].includes(k));return i<0?0:i};
+function library(){
+  const units=[...new Set(ALL.map(l=>l.unit))];
+  const tot=ALL.length,w=ALL.filter(l=>P.watched[l.id]).length,r=ALL.filter(isReady).length;
+  day.innerHTML=`<div id="warn" class="warn"></div><div class="head"><div><div class="date">Library · ${w} of ${tot} watched · ${r} of ${tot} videos ready</div><h2>Every lesson</h2></div></div>
+  <p class="plan">Each unit has 20 lessons: the core ideas, worked problems, common mistakes, an honors or AP-style walkthrough and a recap. Pick any lesson to watch it on its day.</p>
+  ${units.map(u=>{const ls=ALL.filter(l=>l.unit===u),uw=ls.filter(l=>P.watched[l.id]).length;
+   const title=(LS&&LS.find(x=>x.unit===u)||{}).title||('Unit '+u);
+   return `<section class="unit"><h3><span>${esc(title)}</span><small>${uw} / ${ls.length}</small></h3><div class="bar"><i style="width:${100*uw/ls.length}%"></i></div>
+   <div class="grid">${ls.map(l=>`<a href="#day-${dayOfTopic(l.topic)+1}/${l.id}" class="${P.watched[l.id]?'w':''} ${isReady(l)?'':'miss'}">${l.n?l.n+'. ':''}${esc(l.title)}<small>${esc(l.blurb||'')}${isReady(l)?'':' · coming soon'}</small></a>`).join('')}</div></section>`}).join('')}
+  <section class="unit card"><h3>Back up your progress</h3><p>Copy this text somewhere safe. To restore, paste it back and press Import.</p>
+  <textarea id="bk" aria-label="Progress backup">${esc(JSON.stringify(P))}</textarea>
+  <div class="ctrl"><button id="imp">Import</button><button id="reset">Clear watched ticks</button><span id="msg" role="status"></span></div></section>`;
+  drawNav('library');warn();setHash('#library');
+}
+function showX(k){
+  day.innerHTML=`<div class="head"><div><div class="date">Master class</div><h2>${X[k][0]}</h2></div></div><p class="plan">${X[k][1]}</p>${X[k][2]}`;
+  drawNav(k);setHash('#'+k);
+}
+
+/* ---------- events and routing ---------- */
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.dataset.x?(b.dataset.x==='library'?library():showX(b.dataset.x)):show(+b.dataset.i);day.scrollIntoView({block:'start'})});
+day.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v)play(b.dataset.v,true);
+  else if(b.dataset.next)play(b.dataset.next,true);
+  else if(b.dataset.sp){P.speed=+b.dataset.sp;save();const v=document.getElementById('vid');if(v)v.playbackRate=P.speed;day.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+  else if(b.id==='imp'){const m=document.getElementById('msg');try{const p=JSON.parse(document.getElementById('bk').value);if(typeof p!=='object'||!p)throw 0;P={done:p.done||{},watched:p.watched||{},speed:p.speed||1};save();library();document.getElementById('msg').textContent='Imported.'}catch(err){m.textContent='That text is not a valid backup.'}}
+  else if(b.id==='reset'){if(b.dataset.sure){P.watched={};save();library()}else{b.dataset.sure=1;b.textContent='Press again to clear'}}
+});
+day.addEventListener('change',e=>{if(e.target.id?.startsWith('done-')){const i=+e.target.id.slice(5);P.done[i]=e.target.checked;save();drawNav(i)}});
+function route(){
+  const h=location.hash.slice(1),m=/^day-(\d+)(?:\/(.+))?$/.exec(h);
+  if(h==='library')library();else if(X[h])showX(h);
+  else if(m&&+m[1]>=1&&+m[1]<=17)show(+m[1]-1,m[2]);else show(todayIdx);
+}
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
