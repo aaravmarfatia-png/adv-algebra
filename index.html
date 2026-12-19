@@ -37,7 +37,7 @@ nav button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav button[aria-current=true]{background:var(--raise);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 nav button[aria-current=true] b{color:var(--acc)}
 nav button.done b::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-left:8px;vertical-align:middle}
-nav button[data-x="library"]{margin-top:24px}
+nav button[data-x="placement"]{margin-top:24px}
 nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:16px}
 .date{font:400 12px/16px var(--mono);color:var(--sub);margin-bottom:8px}
@@ -90,7 +90,22 @@ video{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;display:blo
 .grid small{display:block;color:var(--mute);font-size:12px;line-height:16px;margin-top:4px}
 textarea{width:100%;min-height:88px;background:var(--deep);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px;font:12px/1.5 var(--mono)}
 .warn{background:#3a2614;color:#f3d3ad;padding:12px 16px;border-radius:8px;margin-bottom:16px;display:none}
-@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);gap:24px}nav{position:static;flex-direction:row;overflow-x:auto;padding-bottom:8px}nav button{flex:none;min-height:44px}nav button[data-x="library"]{margin-top:0;margin-left:12px}nav button span{display:none}nav button b{width:auto}.player{grid-template-columns:minmax(0,1fr)}.list{flex-direction:row;overflow-x:auto}.list button{max-width:220px}.tick{min-height:44px}h2{font-size:24px}}
+.pq{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px 20px;margin:0 0 12px;min-width:0}
+.pq legend{float:left;width:100%;padding:0;margin:0 0 8px;font-weight:500}
+.pq legend .n{font:400 12px var(--mono);color:var(--mute);margin-right:8px}
+.pq label{clear:both;display:flex;align-items:center;gap:12px;min-height:40px;padding:0 12px;border-radius:8px;cursor:pointer;transition:background-color .15s var(--ease)}
+.pq label:hover{background:var(--raise)}
+.pq label.nl{color:var(--sub)}
+.pq input{accent-color:var(--acc);width:16px;height:16px;margin:0;flex:none}
+.pq label:has(input:checked){background:var(--raise);box-shadow:inset 0 0 0 1px var(--acc)}
+.primary{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:500;margin-top:8px}
+.primary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pst{font-size:13px;color:var(--sub);margin:0 0 12px}
+.pcta{font-size:14px;color:var(--sub);margin:-8px 0 24px}
+nav .lt{font:400 11px var(--mono);color:var(--mute);margin-left:auto;flex:none}
+.list button.opt small::after{content:" · optional"}
+.card ul.tl{list-style:none;padding:0}.tl small{color:var(--mute);font:400 12px var(--mono);margin-left:8px}
+@media(max-width:820px){.pq label{min-height:44px}nav .lt{display:none}.wrap{grid-template-columns:minmax(0,1fr);gap:24px}nav{position:static;flex-direction:row;overflow-x:auto;padding-bottom:8px}nav button{flex:none;min-height:44px}nav button[data-x="placement"]{margin-top:0;margin-left:12px}nav button span{display:none}nav button b{width:auto}.player{grid-template-columns:minmax(0,1fr)}.list{flex-direction:row;overflow-x:auto}.list button{max-width:220px}.tick{min-height:44px}h2{font-size:24px}}
 </style>
 </head>
 <body>
@@ -205,6 +220,25 @@ precalc:['AP Precalc readiness','AP Precalculus tests three units: polynomial an
 <p>After Day 17, try one 2025 free-response question to see what they look like.</p></div>
 </div>`]};
 
+/* ---------- placement: 15 questions, one topic each. Answers are never shown. ---------- */
+const PQ=[
+ ['u0','Factor 2x² + 5x − 12.',['(2x − 3)(x + 4)','(2x + 3)(x − 4)','(2x − 4)(x + 3)','(2x + 4)(x − 3)']],
+ ['1b','Test scores have mean 60 and standard deviation 4. What is the z-score of a 52?',['−2','2','−8','−0.5']],
+ ['2a','What is the inverse of f(x) = 3x + 6?',['(x − 6)/3','(x + 6)/3','3x − 6','1/(3x + 6)']],
+ ['2b','$800 grows by 5% each year. Which expression gives its value after 3 years?',['800(1.05)³','800(0.05)³','800(1.5)³','800 + 3(1.05)']],
+ ['2c','Solve log₂(x + 1) = 4.',['x = 15','x = 7','x = 17','x = 3']],
+ ['3a','Evaluate 27^(2/3).',['9','18','3','1/9']],
+ ['3c','Solve √(x + 3) = x − 3.',['x = 6 only','x = 1 and x = 6','x = 1 only','No solution']],
+ ['4a','Simplify (2 + i)(3 − i).',['7 + i','5 + i','6 − i','7 − i']],
+ ['4b','Solve x² + 2x + 5 = 0.',['x = −1 ± 2i','x = −2 ± 4i','x = 1 ± 2i','x = −1 ± 4i']],
+ ['4c','On the graph of y = (x − 1)²(x + 2), what happens at x = 1?',['It touches the x-axis and turns back','It crosses the x-axis','It has a vertical asymptote','It has a hole']],
+ ['5a','A is a 2×3 matrix and B is a 3×2 matrix. What size is AB?',['2×2','3×3','2×3','AB is not defined']],
+ ['6a','Convert 210° to radians.',['7π/6','7π/3','5π/6','3π/4']],
+ ['6b','What is cos(5π/3)?',['1/2','−1/2','√3/2','−√3/2']],
+ ['7a','Simplify (x² − 1)/(x² + 4x + 3).',['(x − 1)/(x + 3)','(x + 1)/(x + 3)','(x − 1)/(x − 3)','−1/(4x + 3)']],
+ ['7b','For f(x) = (x + 1)/((x − 4)(x + 1)), where are the hole and the vertical asymptote?',['Hole at x = −1, asymptote x = 4','Asymptotes at x = −1 and x = 4','Hole at x = 4, asymptote x = −1','Asymptote at x = 4, no hole']]
+].map(([k,q,o],i)=>{const r=i*3%4;return{k,q,o:o.slice(r).concat(o.slice(0,r)),a:(4-r)%4}});
+
 /* ---------- storage: localStorage when allowed, memory otherwise ---------- */
 const KEY='aa-progress-v2';
 let mem=null,storeOK=true;
@@ -227,10 +261,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const today=new Date(),ti=Math.floor((new Date(today.getFullYear(),today.getMonth(),today.getDate())-start)/864e5);
 const todayIdx=Math.min(16,Math.max(0,ti));
 const nav=document.getElementById('nav'),day=document.getElementById('day'),meter=document.getElementById('meter');
-const EXTRA={library:['Lessons','Library'],...Object.fromEntries(Object.keys(X).map(k=>[k,[k==='semester'?'Spring':'AP',X[k][0]]]))};
+const st=k=>P.place?((P.place.by||{})[k]||'untested'):null;
+const light=d=>P.place&&d[2].length>0&&d[2].every(k=>st(k)==='right');
+const EXTRA={placement:['Check','Placement'],library:['Lessons','Library'],...Object.fromEntries(Object.keys(X).map(k=>[k,[k==='semester'?'Spring':'AP',X[k][0]]]))};
 
 function drawNav(cur){
-  nav.innerHTML=D.map((d,i)=>`<button data-i="${i}" aria-current="${i===cur}" class="${P.done[i]?'done':''}"><b>Day ${i+1}</b><span>${esc(d[0])}</span></button>`).join('')
+  nav.innerHTML=D.map((d,i)=>`<button data-i="${i}" aria-current="${i===cur}" class="${P.done[i]?'done':''}"><b>Day ${i+1}</b><span>${esc(d[0])}</span>${light(d)?'<i class="lt">lighter</i>':''}</button>`).join('')
    +Object.entries(EXTRA).map(([k,v])=>`<button data-x="${k}" aria-current="${cur===k}"><b>${v[0]}</b><span>${esc(v[1])}</span></button>`).join('');
   meter.innerHTML=D.map((d,i)=>`<i class="${P.done[i]?'done':''} ${i===todayIdx?'now':''}" title="Day ${i+1}${P.done[i]?' (done)':''}"></i>`).join('');
 }
@@ -244,7 +280,7 @@ function player(vs,first){
   return `<div class="player"><div><div class="vbox" id="vbox"><video id="vid" controls preload="metadata" playsinline></video>
    <div class="wait"><div><b>This video is still being made.</b><br>Come back later, or ask your tutor to explain it now.</div></div></div>
    <div class="ctrl">Speed ${sp} <span id="upnext"></span></div></div>
-   <div class="list" id="list">${vs.map((v,j)=>`<button data-v="${v.id}" aria-current="${j===f}" class="${P.watched[v.id]?'w':''} ${isReady(v)?'':'miss'}"><span class="n">${v.n?v.unit+'.'+v.n:''}</span>${esc(v.title)}<small>${esc(v.blurb||'')}${isReady(v)?'':' · coming soon'}</small></button>`).join('')}</div></div>`;
+   <div class="list" id="list">${vs.map((v,j)=>`<button data-v="${v.id}" aria-current="${j===f}" class="${P.watched[v.id]?'w':''} ${isReady(v)?'':'miss'} ${st(v.topic)==='right'?'opt':''}"><span class="n">${v.n?v.unit+'.'+v.n:''}</span>${esc(v.title)}<small>${esc(v.blurb||'')}${isReady(v)?'':' · coming soon'}</small></button>`).join('')}</div></div>`;
 }
 let queue=[];
 function play(id,auto){
@@ -274,19 +310,51 @@ function show(i,vid){
   const w=queue.filter(l=>P.watched[l.id]).length;
   day.innerHTML=`<div id="warn" class="warn"></div><div class="head"><div><div class="date">Day ${i+1} · ${fmt.format(dateOf(i))}${i===todayIdx&&ti>=0&&ti<17?' · today':''}${queue.length?` · ${w} of ${queue.length} videos watched`:''}</div><h2>${esc(d[0])}</h2></div>
   <label class="tick"><input type="checkbox" id="done-${i}" ${P.done[i]?'checked':''}> Day done</label></div>
-  <p class="plan">${esc(d[1])}</p><p class="recap">First 15 min, recap: ${esc(d[3])}</p>
+  <p class="plan">${esc(d[1])}</p><p class="recap">First 15 min, recap: ${esc(d[3])}</p>${placeLine(i,d)}
   ${player(queue,vid)}
-  <div class="cols">${tops.map(t=>`<div class="card"><h3>${esc(t.t)}</h3><ul>${t.r.map(r=>`<li><a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a></li>`).join('')}</ul>
+  <div class="cols">${d[2].map(k=>{const t=T[k];return `<div class="card"><h3>${esc(t.t)}</h3>${stLine(k)}<ul>${t.r.map(r=>`<li><a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a></li>`).join('')}</ul>
   <h3 class="sub">Self-check, no notes</h3>${t.q.map(q=>`<p class="q">${esc(q)}</p>`).join('')}
   <h3 class="sub">Honors stretch</h3>${(t.s||[]).map(q=>`<p class="q str">${esc(q)}</p>`).join('')}
   ${t.ap?`<p class="ap">${esc(t.ap)}</p>`:''}
-  <p class="gate">Before moving on: score 90% or better on a no-notes quiz from your tutor and explain why the method works. If you don't, the topic goes into tomorrow's recap.</p></div>`).join('')}</div>
+  <p class="gate">Before moving on: score 90% or better on a no-notes quiz from your tutor and explain why the method works. If you don't, the topic goes into tomorrow's recap.</p></div>`}).join('')}</div>
   <p class="note">A video counts as watched once you reach 90% of it. Ticks are saved in this browser; use Export on the Library page to back them up. Your tutor tracks what you have actually learned separately.</p>`;
   drawNav(i);wire();warn();
-  if(queue.length){const f=queue.find(l=>l.id===vid)||queue.find(l=>!P.watched[l.id]&&isReady(l))||queue[0];play(f.id,false)}
+  if(queue.length){const f=queue.find(l=>l.id===vid)||queue.find(l=>!P.watched[l.id]&&isReady(l)&&st(l.topic)!=='right')||queue.find(l=>!P.watched[l.id]&&isReady(l))||queue[0];play(f.id,false)}
   setHash('#day-'+(i+1));
 }
 const dayOfTopic=k=>{const i=D.findIndex(d=>d[2].includes(k));return i<0?0:i};
+const ST={right:'Placement: right. The videos are optional; the self-check and the 90% check still decide whether you move on.',wrong:'Placement: missed. Focus topic: watch every video and do the stretch problems.',new:'Placement: not learned yet. Follow the full plan.',untested:'Not in the placement. Follow the full plan.'};
+const stLine=k=>{const s=st(k);return s?`<p class="pst">${ST[s]}</p>`:''};
+const focus=()=>Object.keys(T).filter(k=>st(k)==='wrong'||st(k)==='new');
+const dayLink=k=>`<a href="#day-${dayOfTopic(k)+1}">${esc(T[k].t)}</a>`;
+function placeLine(i,d){
+  if(!d[2].length)return'';
+  if(!P.place)return `<p class="pcta">Take the <a href="#placement">15-question placement</a> to see which topics you can go lighter on.</p>`;
+  const lt=d[2].filter(k=>st(k)==='right');if(!lt.length)return'';
+  const f=focus().filter(k=>!d[2].includes(k)).slice(0,3);
+  return `<p class="pcta">You placed out of ${lt.map(k=>esc(T[k].t)).join(' and ')}. ${f.length?'Put the time you save into '+f.map(dayLink).join(', ')+'.':'Put the time you save into the honors stretch problems.'}</p>`;
+}
+function placement(){
+  const pl=P.place;
+  let h=`<div id="warn" class="warn"></div><div class="head"><div><div class="date">Placement · 15 questions · about 15 minutes</div><h2>Placement check</h2></div></div>`;
+  if(!pl){
+    h+=`<p class="plan">No notes and no calculator. If you haven't learned something yet, choose "Not learned yet". A lucky guess would cut time from a topic you need.</p>
+    <form id="pq">${PQ.map((q,i)=>`<fieldset class="pq"><legend><span class="n">${i+1}</span>${esc(q.q)}</legend>${q.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}">${esc(o)}</label>`).join('')}<label class="nl"><input type="radio" name="q${i}" value="n">Not learned yet</label></fieldset>`).join('')}
+    <button type="submit" class="primary">See my plan</button></form>`;
+  }else{
+    const right=PQ.filter(q=>pl.by[q.k]==='right').length;
+    const grp=f=>Object.keys(T).filter(k=>f(st(k)));
+    const li=ks=>ks.length?`<ul class="tl">${ks.map(k=>`<li>${dayLink(k)}<small>Day ${dayOfTopic(k)+1}</small></li>`).join('')}</ul>`:'<p class="recap">None.</p>';
+    h+=`<p class="plan">${right} of 15 right, taken ${fmt.format(new Date(pl.date))}. The 17 days keep their dates. What changes is where your time goes.</p>
+    <div class="cols">
+     <div class="card"><h3>Focus</h3><p class="pst">Missed or not learned yet. Watch every video, do the stretch problems, and spend saved time here.</p>${li(grp(s=>s==='wrong'||s==='new'))}</div>
+     <div class="card"><h3>Lighter</h3><p class="pst">Answered right. The videos are optional, but the self-check and the 90% check still decide whether you move on.</p>${li(grp(s=>s==='right'))}</div>
+     <div class="card"><h3>Not tested</h3><p class="pst">Fifteen questions can't cover all 22 topics, so these stay on the full plan.</p>${li(grp(s=>s==='untested'))}</div>
+    </div>
+    <div class="ctrl"><button id="retake">Retake the placement</button></div>`;
+  }
+  day.innerHTML=h;drawNav('placement');warn();setHash('#placement');
+}
 function library(){
   const units=[...new Set(ALL.map(l=>l.unit))];
   const tot=ALL.length,w=ALL.filter(l=>P.watched[l.id]).length,r=ALL.filter(isReady).length;
@@ -307,19 +375,23 @@ function showX(k){
 }
 
 /* ---------- events and routing ---------- */
-nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.dataset.x?(b.dataset.x==='library'?library():showX(b.dataset.x)):show(+b.dataset.i);day.scrollIntoView({block:'start'})});
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.dataset.x?(b.dataset.x==='library'?library():b.dataset.x==='placement'?placement():showX(b.dataset.x)):show(+b.dataset.i);day.scrollIntoView({block:'start'})});
 day.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.v)play(b.dataset.v,true);
   else if(b.dataset.next)play(b.dataset.next,true);
   else if(b.dataset.sp){P.speed=+b.dataset.sp;save();const v=document.getElementById('vid');if(v)v.playbackRate=P.speed;day.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
-  else if(b.id==='imp'){const m=document.getElementById('msg');try{const p=JSON.parse(document.getElementById('bk').value);if(typeof p!=='object'||!p)throw 0;P={done:p.done||{},watched:p.watched||{},speed:p.speed||1};save();library();document.getElementById('msg').textContent='Imported.'}catch(err){m.textContent='That text is not a valid backup.'}}
+  else if(b.id==='imp'){const m=document.getElementById('msg');try{const p=JSON.parse(document.getElementById('bk').value);if(typeof p!=='object'||!p)throw 0;P={done:p.done||{},watched:p.watched||{},speed:p.speed||1,place:p.place||null};save();library();document.getElementById('msg').textContent='Imported.'}catch(err){m.textContent='That text is not a valid backup.'}}
+  else if(b.id==='retake'){if(b.dataset.sure){P.place=null;save();placement()}else{b.dataset.sure=1;b.textContent='Press again to retake'}}
   else if(b.id==='reset'){if(b.dataset.sure){P.watched={};save();library()}else{b.dataset.sure=1;b.textContent='Press again to clear'}}
 });
+day.addEventListener('submit',e=>{if(e.target.id!=='pq')return;e.preventDefault();const fd=new FormData(e.target),by={};
+  PQ.forEach((q,i)=>{const v=fd.get('q'+i);by[q.k]=v===null||v==='n'?'new':(+v===q.a?'right':'wrong')});
+  P.place={date:Date.now(),by};save();placement();day.scrollIntoView({block:'start'})});
 day.addEventListener('change',e=>{if(e.target.id?.startsWith('done-')){const i=+e.target.id.slice(5);P.done[i]=e.target.checked;save();drawNav(i)}});
 function route(){
   const h=location.hash.slice(1),m=/^day-(\d+)(?:\/(.+))?$/.exec(h);
-  if(h==='library')library();else if(X[h])showX(h);
+  if(h==='library')library();else if(h==='placement')placement();else if(X[h])showX(h);
   else if(m&&+m[1]>=1&&+m[1]<=17)show(+m[1]-1,m[2]);else show(todayIdx);
 }
 addEventListener('hashchange',route);
