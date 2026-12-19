@@ -78,7 +78,7 @@ textarea{width:100%;min-height:90px;background:var(--deep);color:var(--ink);bord
 <body>
 <header class="band top">
   <h1>Honors Advanced Algebra master class</h1>
-  <p>Master class. Over break, three hours a day from Dec 18 to Jan 3: learn every unit, then pass its mastery gate. In the spring, the semester system turns that mastery into 100+ grades, and the AP page gets you ready for AP Precalculus.</p>
+  <p>Three hours a day from Dec 18 to Jan 3, with a short check at the end of each day before you move on. The Spring page is the weekly routine for the semester, and the AP page covers what AP Precalculus adds.</p>
   <div class="meter" id="meter" aria-label="Days completed"></div>
 </header>
 <main class="band">
@@ -137,10 +137,10 @@ const D=[
 ];
 
 const X={
-semester:['Semester system','From January to the final: how mastery turns into 100+ grades.',`
+semester:['Spring semester','What to do each week from January to the final.',`
 <div class="cols">
 <div class="card"><h3>Every week</h3><ul>
-<li><b>Before each class:</b> rewatch that topic's video (10 min) and redo its self-check. Class becomes your second pass, not your first.</li>
+<li><b>Before each class:</b> rewatch that topic's video (10 min) and redo its self-check, so class is your second time through it.</li>
 <li><b>Homework:</b> every problem, plus the topic's honors stretch.</li>
 <li><b>Error log:</b> for every miss, write what you did, the right step, and the cause: concept, careless or misread.</li>
 <li><b>Sunday, 30 min:</b> a mixed quiz from your tutor on every unit so far. This keeps old units fresh for the cumulative final.</li></ul></div>
@@ -152,7 +152,7 @@ semester:['Semester system','From January to the final: how mastery turns into 1
 <div class="card"><h3>Getting above 100</h3><ul>
 <li>Grades above 100 come only from bonus points. In week 1, ask your teacher how extra credit and bonus questions work, and never skip one.</li>
 <li>Start the capstone project the day it is assigned.</li>
-<li>Ask one "why does this work?" question in class each week. The videos prepare you to.</li></ul></div>
+<li>Ask one "why does this work?" question in class each week.</li></ul></div>
 <div class="card"><h3>The cumulative final</h3>
 <div class="steps"><p><b>3 weeks out</b> Practice final 1 from your tutor, timed.</p>
 <p><b>2 weeks out</b> Rebuild your two weakest units: videos, self-checks, stretch.</p>
@@ -160,14 +160,14 @@ semester:['Semester system','From January to the final: how mastery turns into 1
 <div class="card"><h3>Careless-error checklist</h3><ul>
 <li>Distributing a negative sign</li><li>Extraneous answers: radicals, logs, rational equations</li><li>Domain restrictions you cancelled away</li><li>Calculator in radian mode or degree mode?</li><li>Copying a number wrong from line to line</li></ul></div>
 </div>`],
-precalc:['AP Precalc readiness','AP Precalculus tests three units: polynomial and rational functions, exponential and logarithmic functions, and trigonometric and polar functions. This course builds the first two and starts the third. What AP adds is the way it asks: tables, rates of change, models you must justify, and answers explained in words.',`
+precalc:['AP Precalc readiness','AP Precalculus tests three units: polynomial and rational functions, exponential and logarithmic functions, and trigonometric and polar functions. This course builds the first two and starts the third. AP also asks differently: you read tables, work with rates of change, justify the model you choose and explain answers in words.',`
 <div class="cols">
 <div class="card"><h3>The four free-response types</h3><ul>
 <li><b>Function concepts:</b> read a graph or table, find where a function is increasing or concave, and use limit language for end behavior and asymptotes.</li>
 <li><b>Modeling a non-periodic context:</b> pick linear, quadratic, exponential or log, justify the choice, and state a sensible domain.</li>
 <li><b>Modeling a periodic context:</b> build a sinusoid from a story.</li>
 <li><b>Symbolic manipulation:</b> exact solving with exponents, logs and trig identities, no calculator.</li></ul>
-<p>Habit to start now: on every solution, write one sentence saying what the answer means. The AP exam grades the reasoning, not just the number.</p></div>
+<p>Habit to start now: on every solution, write one sentence saying what the answer means. AP graders give points for that explanation.</p></div>
 <div class="card"><h3>Starter problems, AP style</h3>
 <p class="q str">Table A: x = 0, 1, 2, 3 gives y = 5, 15, 45, 135. Table B: the same x gives y = 2, 5, 10, 17. Which is exponential and which is quadratic? Justify with differences or ratios, then write each function.</p>
 <p class="q str">Find the average rate of change of f(x) = x³ on [1, 3]. Is f concave up there? Explain using rates.</p>
@@ -184,7 +184,7 @@ precalc:['AP Precalc readiness','AP Precalculus tests three units: polynomial an
 <li><a href="https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf" target="_blank" rel="noopener">AP Precalculus Course and Exam Description</a></li>
 <li><a href="https://apcentral.collegeboard.org/courses/ap-precalculus/exam" target="_blank" rel="noopener">AP Precalculus exam page</a></li>
 <li><a href="https://apcentral.collegeboard.org/media/pdf/ap25-frq-precalculus.pdf" target="_blank" rel="noopener">2025 free-response questions</a></li></ul>
-<p>Try one 2025 free-response question after Day 17, just to see the style.</p></div>
+<p>After Day 17, try one 2025 free-response question to see what they look like.</p></div>
 </div>`]};
 
 /* ---------- storage: localStorage when allowed, memory otherwise ---------- */
@@ -220,7 +220,7 @@ function setHash(h){if(location.hash!==h)history.replaceState(null,'',h)}
 
 /* ---------- the player: a lesson list, watched ticks, auto-advance ---------- */
 function player(vs,first){
-  if(!vs.length)return `<div class="player"><div class="novid">Test day: no new videos. Rewatch any earlier video for a topic you missed.</div></div>`;
+  if(!vs.length)return `<div class="player"><div class="novid">No new videos today. Rewatch the video for any topic you missed.</div></div>`;
   const f=Math.max(0,vs.findIndex(v=>v.id===first));
   const sp=[0.75,1,1.25,1.5,2].map(s=>`<button data-sp="${s}" aria-pressed="${P.speed==s}">${s}×</button>`).join('');
   return `<div class="player"><div><div class="vbox" id="vbox"><video id="vid" controls preload="metadata" playsinline></video>
@@ -262,7 +262,7 @@ function show(i,vid){
   <h3 style="margin-top:16px">Self-check, no notes</h3>${t.q.map(q=>`<p class="q">${esc(q)}</p>`).join('')}
   <h3 style="margin-top:16px">Honors stretch</h3>${(t.s||[]).map(q=>`<p class="q str">${esc(q)}</p>`).join('')}
   ${t.ap?`<p class="ap">${esc(t.ap)}</p>`:''}
-  <p class="gate">Mastery gate: score 90% or better on a no-notes quiz from your tutor, and explain why the method works. Not there yet? It goes into tomorrow's recap.</p></div>`).join('')}</div>
+  <p class="gate">Before moving on: score 90% or better on a no-notes quiz from your tutor and explain why the method works. If you don't, the topic goes into tomorrow's recap.</p></div>`).join('')}</div>
   <p class="note">A video counts as watched once you reach 90% of it. Ticks are saved in this browser; use Export on the Library page to back them up. Your tutor tracks what you have actually learned separately.</p>`;
   drawNav(i);wire();warn();
   if(queue.length){const f=queue.find(l=>l.id===vid)||queue.find(l=>!P.watched[l.id]&&isReady(l))||queue[0];play(f.id,false)}
@@ -273,7 +273,7 @@ function library(){
   const units=[...new Set(ALL.map(l=>l.unit))];
   const tot=ALL.length,w=ALL.filter(l=>P.watched[l.id]).length,r=ALL.filter(isReady).length;
   day.innerHTML=`<div id="warn" class="warn"></div><div class="head"><div><div class="date">Library · ${w} of ${tot} watched · ${r} of ${tot} videos ready</div><h2>Every lesson</h2></div></div>
-  <p class="plan">Each unit has 20 lessons: the core ideas, worked problems, common mistakes, an honors or AP-style walkthrough and a recap. Pick any lesson to watch it on its day.</p>
+  <p class="plan">Each unit has 20 lessons: the core ideas, worked problems, common mistakes, an honors or AP-style walkthrough and a recap. Click a lesson to open it on the day it's scheduled.</p>
   ${units.map(u=>{const ls=ALL.filter(l=>l.unit===u),uw=ls.filter(l=>P.watched[l.id]).length;
    const title=(LS&&LS.find(x=>x.unit===u)||{}).title||('Unit '+u);
    return `<section class="unit"><h3><span>${esc(title)}</span><small>${uw} / ${ls.length}</small></h3><div class="bar"><i style="width:${100*uw/ls.length}%"></i></div>
@@ -284,7 +284,7 @@ function library(){
   drawNav('library');warn();setHash('#library');
 }
 function showX(k){
-  day.innerHTML=`<div class="head"><div><div class="date">Master class</div><h2>${X[k][0]}</h2></div></div><p class="plan">${X[k][1]}</p>${X[k][2]}`;
+  day.innerHTML=`<div class="head"><div><div class="date">${k==='semester'?'After break':'Next year'}</div><h2>${X[k][0]}</h2></div></div><p class="plan">${X[k][1]}</p>${X[k][2]}`;
   drawNav(k);setHash('#'+k);
 }
 
